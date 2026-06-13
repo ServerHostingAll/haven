@@ -11,7 +11,7 @@ model Account {
   id       String @id @default(uuid())
   username String @unique
   password String
-  role     String // "OWNER" o "STAFF"
+  role     String
 }
 
 model Announcement {
@@ -23,9 +23,9 @@ model Announcement {
 
 model Request {
   id        String   @id @default(uuid())
-  type      String   // "UNBAN", "CANDIDATURA", "PARTNERSHIP"
+  type      String
   username  String
   message   String
-  status    String   @default("PENDING") // PENDING, ACCEPTED, REJECTED
+  status    String   @default("PENDING")
   createdAt DateTime @default(now())
 }
