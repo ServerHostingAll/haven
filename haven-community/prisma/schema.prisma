@@ -1,0 +1,31 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Account {
+  id       String @id @default(uuid())
+  username String @unique
+  password String
+  role     String // "OWNER" o "STAFF"
+}
+
+model Announcement {
+  id      String   @id @default(uuid())
+  title   String
+  content String
+  date    DateTime @default(now())
+}
+
+model Request {
+  id        String   @id @default(uuid())
+  type      String   // "UNBAN", "CANDIDATURA", "PARTNERSHIP"
+  username  String
+  message   String
+  status    String   @default("PENDING") // PENDING, ACCEPTED, REJECTED
+  createdAt DateTime @default(now())
+}
